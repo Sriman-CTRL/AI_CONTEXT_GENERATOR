@@ -1,0 +1,64 @@
+body {
+  font-family: Arial, sans-serif;
+  width: 320px;
+  padding: 12px;
+  background: #ffffff;
+}
+
+h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+textarea {
+  width: 100%;
+  height: 60px;
+  padding: 8px;
+  font-size: 13px;
+  resize: none;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  font-size: 14px;
+  border: none;
+  border-radius: 6px;
+  background-color: #1a73e8;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1558b0;
+}
+
+#answerBox {
+  margin-top: 12px;
+  padding: 8px;
+  border-radius: 6px;
+  background: #f5f5f5;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+#answer {
+  font-size: 13px;
+  margin: 0;
+}
+
+#source {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  color: #777;
+}

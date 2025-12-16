@@ -1,0 +1,91 @@
+
+
+def external_answer(question):
+    try:
+        import os
+        from openai import OpenAI
+
+        client = OpenAI(
+            api_key=os.getenv("OPENROUTER_API_KEY"),
+            base_url="https://openrouter.ai/api/v1"
+        )
+
+        response = client.chat.completions.create(
+            model="meta-llama/llama-3-8b-instruct",
+            messages=[
+                {
+                    "role": "system",
+                    "content": (
+                        "You are providing factual background information to a news reader. "
+                        "Be concise, neutral, and avoid speculation."
+                    )
+                },
+                {
+                    "role": "user",
+                    "content": question
+                }
+            ],
+            temperature=0.2
+        )
+
+        return response.choices[0].message.content.strip()[:800]
+
+
+    except Exception as e:
+        print("OPENROUTER ERROR:", e)
+        return "External background information could not be retrieved at this time."
+
+
+def make_chunks(article_text):
+    sentences = article_text.split(".")
+    chunks = []
+
+    for s in sentences:
+        s = s.strip()
+        if s != "":
+            chunks.append(s)
+
+    return chunks
+
+
+def article_answer(article_text, question):
+    chunks = make_chunks(article_text)
+    q = question.lower()
+
+    for c in chunks:
+        c_lower = c.lower()
+
+        if "when" in q and ("monday" in c_lower or "2023" in c_lower):
+            return c
+
+        if "where" in q and ("manipur" in c_lower or "delhi" in c_lower):
+            return c
+
+        # WHO questions – but NOT funding questions
+    if "who" in q and "fund" not in q:
+      if "security" in c_lower or "police" in c_lower:
+        return c
+
+  # IMPORTANT: return None if not found
+
+
+
+
+
+
+def ask_news_ai(article_text, question):
+    article_result = article_answer(article_text, question)
+
+    if article_result is not None:
+        return {
+            "answer": article_result,
+            "source": "From this article"
+        }
+    else:
+        return {
+            "answer": external_answer(question),
+            "source": "External background"
+        }
+
+
+

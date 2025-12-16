@@ -1,0 +1,15 @@
+Backend (AI brain)
+
+Python
+
+FastAPI
+
+FAISS (vector store)
+
+SentenceTransformers / OpenAI embeddings
+
+Any LLM API (OpenAI / Groq / Gemini)
+
+Frontend (later)
+
+Chrome Extension (plain JS + HTML)

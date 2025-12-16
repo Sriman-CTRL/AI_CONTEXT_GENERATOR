@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "AI News Assistant",
+  "description": "Ask context-aware questions while reading news",
+  "version": "1.0",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": ["activeTab", "scripting"]
+}
